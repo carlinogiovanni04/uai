@@ -1,5 +1,5 @@
-#ifndef UAI_H
-#define UAI_H
+#ifndef UAI_BUTTON_H
+#define UAI_BUTTON_H
 
 #include "string8.h"
 #include "arena.h"
@@ -13,16 +13,16 @@ typedef struct {
     f32       width;
     f32       height;
     f32       radius;
-    Color     button_color;    
-    Color     button_hovered_color;
-    Color     button_pressed_color;
+    Color     color;    
+    Color     hovered_color;
+    Color     pressed_color;
     Color     text_color;
     b32       hovered; 
     b32       pressed; // True while mouse is held down after pressing inside button
     b32       clicked; // True for 1 frame when released inside button
 } UAIButton;
 
-HEADER_IMPLEMENTATION UAIButton *uai_button_create(Arena *arena, const char *text, f32 x, f32 y, f32 width, f32 height, f32 radius)
+HEADER_IMPLEMENTATION UAIButton *uai_button_create(Arena *arena, const char *text, f32 x, f32 y, f32 width, f32 height)
 {
     UAIButton *button = arena_push(arena, sizeof(UAIButton));
     button->text = string8_create(text);  
@@ -30,11 +30,11 @@ HEADER_IMPLEMENTATION UAIButton *uai_button_create(Arena *arena, const char *tex
     button->y = y;
     button->width = width;
     button->height = height;
-    button->radius = radius;
-    button->button_color = (Color){ 0.23f, 0.51f, 0.96f, 1.0f };
-    button->button_hovered_color =  (Color){ 0.38f, 0.65f, 0.98f, 1.0f };
-    button->button_pressed_color = (Color){ 0.15f, 0.39f, 0.92f, 1.0f };
-    button->text_color = (Color){ 1.00f, 1.00f, 1.00f, 1.0f };
+    button->radius = 0.0f;
+    button->color         = (Color){ 0.22f, 0.25f, 0.31f, 1.0f }; // unchecked slate
+    button->hovered_color = (Color){ 0.30f, 0.34f, 0.42f, 1.0f }; // hover highlight
+    button->pressed_color = (Color){ 0.15f, 0.39f, 0.92f, 1.0f }; // active press
+    button->text_color =    (Color){ 1.00f, 1.00f, 1.00f, 1.0f };
     button->hovered = false;
     button->pressed = false;
     button->clicked = false;
@@ -43,12 +43,12 @@ HEADER_IMPLEMENTATION UAIButton *uai_button_create(Arena *arena, const char *tex
 
 HEADER_IMPLEMENTATION void uai_button_draw(Window *window, UAIButton *button)
 {
-    Color active_color = button->button_color;
+    Color active_color = button->color;
 
     if (button->pressed) {
-        active_color = button->button_pressed_color;
+        active_color = button->pressed_color;
     } else if (button->hovered) {
-        active_color = button->button_hovered_color;
+        active_color = button->hovered_color;
     }
 
     renderer_draw_rectangle(window, button->x, button->y, button->width, button->height, button->radius, active_color);
