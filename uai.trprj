@@ -32,7 +32,7 @@ reference=..\base\base.trprj
 file_browser_visible=1
 window_width=1920
 window_height=1017
-active_tab=5
+active_tab=0
 split_type=0
 split_ratio=0.500000
 is_split=0
@@ -50,9 +50,9 @@ debugger_show_disasm=1
 debugger_show_profiler=1
 
 [TABS]
-tab=src\main.c|21|6|8|0|0
+tab=src\main.c|14|65|8|1|0
 tab=build.bat|18|95|12|0|-1
 tab=..\base\include\input.h|61|24|48|0|-1
-tab=..\base\include\renderer.h|357|1|347|0|-1
+tab=..\base\include\renderer.h|357|1|316|0|-1
 tab=include\uai_helpers.h|2|0|0|0|-1
-tab=include\uai_button.h|56|68|45|1|-1
+tab=include\uai_button.h|33|0|69|0|-1

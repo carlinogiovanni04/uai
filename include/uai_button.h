@@ -22,10 +22,7 @@ typedef struct {
     b32       clicked; // True for 1 frame when released inside button
 } UAIButton;
 
-HEADER_IMPLEMENTATION UAIButton *uai_button_create(
-    Arena *arena, const char *text, 
-    f32 x, f32 y, f32 width, f32 height, f32 radius, 
-    Color button_color, Color button_hovered_color, Color button_pressed_color, Color text_color)
+HEADER_IMPLEMENTATION UAIButton *uai_button_create(Arena *arena, const char *text, f32 x, f32 y, f32 width, f32 height, f32 radius)
 {
     UAIButton *button = arena_push(arena, sizeof(UAIButton));
     button->text = string8_create(text);  
@@ -34,10 +31,10 @@ HEADER_IMPLEMENTATION UAIButton *uai_button_create(
     button->width = width;
     button->height = height;
     button->radius = radius;
-    button->button_color = button_color;
-    button->button_hovered_color = button_hovered_color;
-    button->button_pressed_color = button_pressed_color;
-    button->text_color = text_color;
+    button->button_color = (Color){ 0.23f, 0.51f, 0.96f, 1.0f };
+    button->button_hovered_color =  (Color){ 0.38f, 0.65f, 0.98f, 1.0f };
+    button->button_pressed_color = (Color){ 0.15f, 0.39f, 0.92f, 1.0f };
+    button->text_color = (Color){ 1.00f, 1.00f, 1.00f, 1.0f };
     button->hovered = false;
     button->pressed = false;
     button->clicked = false;
