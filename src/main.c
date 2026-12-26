@@ -14,7 +14,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     b32 resized = false;
     
     UAIButton *button = uai_button_create(arena, "BUTTON", 50.0f, 50.0f, 110.0f, 30.0f);
-    UAIRadio  *radio =   uai_radio_create(arena, "RADIO",  50.0f, 200.0f, 110.0f, 30.0f);    
+    UAIRadio  *radio =   uai_radio_create(arena, "RADIO",  50.0f, 100.0f, 110.0f, 30.0f);    
     
     renderer_init(window); 
     while (!renderer_window_should_quit(window)) {
