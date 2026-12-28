@@ -1,11 +1,10 @@
 #include "arena.h"
 #include "input.h"
 #include "renderer.h"
-#include "string8.h"
 
 #include "uai_button.h"
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
+int main(void)
 {
     Arena *arena = arena_create(GB(1));
     Window *window = renderer_window_create(arena, "Hellope!", 3440, 1440);
@@ -20,8 +19,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         uai_button_update(window, button);
         uai_button_update(window, radio);
 
-        if (input_key_down(window->input->keyboard, KEY_ESCAPE)) {
-            renderer_window_request_quit(window);
+        if (input_key_down(window->input->keyboard, SCANCODE_ESCAPE)) {
+            exit(0);
         }
 
         renderer_draw_begin(window, (Color){0.10f, 0.11f, 0.14f, 1.0f});
