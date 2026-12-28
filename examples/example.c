@@ -1,0 +1,36 @@
+#include "arena.h"
+#include "input.h"
+#include "renderer.h"
+#include "string8.h"
+
+#include "uai_button.h"
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
+{
+    Arena *arena = arena_create(GB(1));
+    Window *window = renderer_window_create(arena, "Hellope!", 3440, 1440);
+    UAIButton *button = uai_button_create(arena, "BUTTON", 50.0f, 50.0f, 110.0f, 30.0f, BUTTON_TYPE_NORMAL);
+    UAIButton *radio = uai_button_create(arena, "RADIO", 50.0f, 100.0f, 110.0f, 30.0f, BUTTON_TYPE_RADIO);
+
+    renderer_init(window);
+    while (!renderer_window_should_quit(window)) {
+
+        renderer_window_poll_events(window);
+
+        uai_button_update(window, button);
+        uai_button_update(window, radio);
+
+        if (input_key_down(window->input->keyboard, KEY_ESCAPE)) {
+            renderer_window_request_quit(window);
+        }
+
+        renderer_draw_begin(window, (Color){0.10f, 0.11f, 0.14f, 1.0f});
+
+        uai_button_draw(window, button);
+        uai_button_draw(window, radio);
+
+        renderer_draw_end(window);
+    }
+    arena_destroy(arena);
+    return 0;
+}
