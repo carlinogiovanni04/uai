@@ -2,7 +2,7 @@
 name=uai
 root_path=.
 build_command=build.bat
-run_command=.\bin\uai.exe
+run_command=.\bin\example.exe
 debug_args=
 author=not-set
 language=0

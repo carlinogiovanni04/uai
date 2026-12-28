@@ -32,11 +32,18 @@ if "!SOURCES!"=="" (
     exit /b 1
 )
 
-cl %CFLAGS% /c !SOURCES! /Fo"obj\\"
+set "BASE_SOURCES="
+for %%f in (..\base\src\*.c) do if exist "%%~ff" set "BASE_SOURCES=!BASE_SOURCES! "%%~ff""
+if "!BASE_SOURCES!"=="" (
+    echo No source files found under ..\base\src\
+    exit /b 1
+)
+
+cl %CFLAGS% /c !BASE_SOURCES! !SOURCES! /Fo"obj\\"
 if errorlevel 1 exit /b 1
 
-echo Linking uai.exe...
-link %LDFLAGS% /SUBSYSTEM:WINDOWS obj\*.obj /OUT:"bin\uai.exe" User32.lib
+echo Linking example.exe...
+link %LDFLAGS% /SUBSYSTEM:WINDOWS obj\*.obj /OUT:"bin\example.exe" User32.lib
 if errorlevel 1 exit /b 1
 echo Build successful
 exit /b 0
