@@ -5,3 +5,4 @@ bin/
 *.exe
 *.obj
 bin_linux/example
+bin_win32/example.ilk
